@@ -1,0 +1,32 @@
+<nav aria-label="breadcrumb">
+	<ol class="breadcrumb">
+		<li class="breadcrumb-item"><%= link_to "Home", root_path %></li>
+		<li class="breadcrumb-item active" aria-current="page"><%= @category.name %></li>
+	</ol>
+</nav>
+
+<h1 class="h3"><%= @category.name %></h1>
+
+<div class="row g-3 mt-1">
+	<% @products.each do |product| %>
+		<div class="col-12 col-md-6 col-lg-4">
+			<div class="card h-100">
+				<% if product.image.attached? %>
+					<%= image_tag product.image, class: "card-img-top p-3 bg-light", alt: product.name, style: "height: 220px; object-fit: contain;" %>
+				<% end %>
+				<div class="card-body">
+					<h2 class="h6"><%= link_to product.name, storefront_path(product), class: "text-decoration-none" %></h2>
+					<p class="small text-muted"><%= truncate(product.description, length: 100) %></p>
+				</div>
+				<div class="card-footer bg-white d-flex justify-content-between align-items-center">
+					<span>$<%= format("%.2f", product.price) %></span>
+					<%= link_to "View", storefront_path(product), class: "btn btn-sm btn-outline-primary" %>
+				</div>
+			</div>
+		</div>
+	<% end %>
+</div>
+
+<% if @products.empty? %>
+	<div class="alert alert-info mt-3">No products are currently available in this category.</div>
+<% end %>

@@ -1,0 +1,57 @@
+<nav aria-label="breadcrumb">
+	<ol class="breadcrumb">
+		<li class="breadcrumb-item"><%= link_to "Home", root_path %></li>
+		<li class="breadcrumb-item"><%= link_to "Orders", orders_path %></li>
+		<li class="breadcrumb-item active" aria-current="page">Order #<%= @order.id %></li>
+	</ol>
+</nav>
+
+<h1 class="h3">Order #<%= @order.id %></h1>
+
+<div class="card mb-3">
+	<div class="card-body">
+		<p class="mb-1"><strong>Status:</strong> <%= @order.status %></p>
+		<p class="mb-1"><strong>Province:</strong> <%= @order.province.name %></p>
+		<% if @order.address_line1.present? || @order.city.present? || @order.postal_code.present? %>
+			<p class="mb-1"><strong>Address:</strong> <%= [@order.address_line1, @order.address_line2, @order.city, @order.postal_code].reject(&:blank?).join(", ") %></p>
+		<% else %>
+			<p class="mb-1"><strong>Address:</strong> Province only</p>
+		<% end %>
+		<p class="mb-1"><strong>Subtotal:</strong> $<%= format("%.2f", @order.subtotal) %></p>
+		<p class="mb-1"><strong>GST:</strong> $<%= format("%.2f", @order.gst_amount) %></p>
+		<p class="mb-1"><strong>PST:</strong> $<%= format("%.2f", @order.pst_amount) %></p>
+		<p class="mb-1"><strong>HST:</strong> $<%= format("%.2f", @order.hst_amount) %></p>
+		<p class="mb-0"><strong>Grand Total:</strong> $<%= format("%.2f", @order.total_amount) %></p>
+
+		<% if @order.unpaid? %>
+			<div class="mt-3">
+				<%= button_to "Pay with card", pay_order_path(@order), method: :post, class: "btn btn-primary" %>
+			</div>
+		<% end %>
+	</div>
+</div>
+
+<div class="table-responsive">
+	<table class="table align-middle">
+		<thead>
+			<tr>
+				<th>Product</th>
+				<th>SKU</th>
+				<th>Qty</th>
+				<th>Unit Price</th>
+				<th>Line Total</th>
+			</tr>
+		</thead>
+		<tbody>
+			<% @order.order_items.each do |item| %>
+				<tr>
+					<td><%= item.product_name %></td>
+					<td><%= item.sku %></td>
+					<td><%= item.quantity %></td>
+					<td>$<%= format("%.2f", item.unit_price) %></td>
+					<td>$<%= format("%.2f", item.line_total) %></td>
+				</tr>
+			<% end %>
+		</tbody>
+	</table>
+</div>

@@ -1,0 +1,128 @@
+<h1 class="h3">Checkout</h1>
+
+<div class="row g-4">
+  <div class="col-12 col-lg-7">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h2 class="h5">Shipping Address</h2>
+      <p class="text-muted small">Province is required to calculate taxes. Street address, city, and postal code are optional unless you want to save a full address.</p>
+
+        <%= form_with url: checkout_path, method: :get, scope: :checkout, local: true, class: "mb-4" do |f| %>
+          <% if @saved_addresses.any? %>
+            <div class="mb-3">
+              <%= f.label :existing_address_id, "Use a saved address", class: "form-label" %>
+              <%= f.select :existing_address_id,
+                           options_from_collection_for_select(@saved_addresses, :id, :line1, @checkout_values[:existing_address_id]),
+                           { include_blank: "Enter a new address" },
+                   class: "form-select",
+                   onchange: "this.form.requestSubmit()" %>
+            </div>
+          <% end %>
+
+          <div class="row g-3">
+            <div class="col-12">
+              <%= f.label :line1, "Address line 1", class: "form-label" %>
+            <%= f.text_field :line1,
+                 class: "form-control",
+                 value: @checkout_values[:line1],
+                 placeholder: "Optional",
+                 onchange: "const saved = document.getElementById('checkout_existing_address_id'); if (saved) saved.value = ''; this.form.requestSubmit();" %>
+            </div>
+            <div class="col-12">
+              <%= f.label :line2, "Address line 2", class: "form-label" %>
+            <%= f.text_field :line2,
+                 class: "form-control",
+                 value: @checkout_values[:line2],
+                 onchange: "const saved = document.getElementById('checkout_existing_address_id'); if (saved) saved.value = ''; this.form.requestSubmit();" %>
+            </div>
+            <div class="col-12 col-md-6">
+              <%= f.label :city, class: "form-label" %>
+            <%= f.text_field :city,
+                 class: "form-control",
+                 value: @checkout_values[:city],
+                 placeholder: "Optional",
+                 onchange: "const saved = document.getElementById('checkout_existing_address_id'); if (saved) saved.value = ''; this.form.requestSubmit();" %>
+            </div>
+            <div class="col-12 col-md-6">
+              <%= f.label :postal_code, class: "form-label" %>
+            <%= f.text_field :postal_code,
+                 class: "form-control",
+                 value: @checkout_values[:postal_code],
+                 placeholder: "Optional",
+                 onchange: "const saved = document.getElementById('checkout_existing_address_id'); if (saved) saved.value = ''; this.form.requestSubmit();" %>
+            </div>
+            <div class="col-12">
+              <%= f.label :province_id, "Province/Territory", class: "form-label" %>
+              <%= f.select :province_id,
+                           options_from_collection_for_select(@provinces, :id, :name, @checkout_values[:province_id]),
+                           { include_blank: "Select province/territory" },
+                   class: "form-select",
+                   onchange: "const saved = document.getElementById('checkout_existing_address_id'); if (saved) saved.value = ''; this.form.requestSubmit();" %>
+            </div>
+          </div>
+
+          <div class="mt-3">
+            <%= f.submit "Update Invoice", class: "btn btn-outline-secondary" %>
+          </div>
+        <% end %>
+
+        <%= form_with url: checkout_path, method: :post, scope: :checkout, local: true, data: { turbo: false } do |f| %>
+          <% if @saved_addresses.any? %>
+            <%= f.hidden_field :existing_address_id, value: @checkout_values[:existing_address_id] %>
+          <% end %>
+          <%= f.hidden_field :line1, value: @checkout_values[:line1] %>
+          <%= f.hidden_field :line2, value: @checkout_values[:line2] %>
+          <%= f.hidden_field :city, value: @checkout_values[:city] %>
+          <%= f.hidden_field :postal_code, value: @checkout_values[:postal_code] %>
+          <%= f.hidden_field :province_id, value: @checkout_values[:province_id] %>
+
+          <div class="form-check mb-3">
+            <%= f.check_box :save_address, { class: "form-check-input" }, "1", "0" %>
+          <%= f.label :save_address, "Save this full address to my account", class: "form-check-label" %>
+          </div>
+
+          <%= f.submit "Place Order and Pay", class: "btn btn-primary" %>
+        <% end %>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-12 col-lg-5">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h2 class="h5">Invoice</h2>
+
+        <ul class="list-group list-group-flush mb-3">
+          <% @cart_items.each do |item| %>
+            <li class="list-group-item d-flex justify-content-between px-0">
+              <span><%= item.product.name %> x <%= item.quantity %></span>
+              <span>$<%= format("%.2f", item.quantity * item.unit_price) %></span>
+            </li>
+          <% end %>
+        </ul>
+
+        <div class="d-flex justify-content-between">
+          <span>Subtotal</span>
+          <strong>$<%= format("%.2f", @invoice[:subtotal]) %></strong>
+        </div>
+        <div class="d-flex justify-content-between">
+          <span>GST</span>
+          <span>$<%= format("%.2f", @invoice[:gst_amount]) %></span>
+        </div>
+        <div class="d-flex justify-content-between">
+          <span>PST</span>
+          <span>$<%= format("%.2f", @invoice[:pst_amount]) %></span>
+        </div>
+        <div class="d-flex justify-content-between">
+          <span>HST</span>
+          <span>$<%= format("%.2f", @invoice[:hst_amount]) %></span>
+        </div>
+        <hr>
+        <div class="d-flex justify-content-between">
+          <strong>Total</strong>
+          <strong>$<%= format("%.2f", @invoice[:total_amount]) %></strong>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

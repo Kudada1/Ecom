@@ -1,0 +1,19 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  order: one
+  provider: MyString
+  provider_customer_id: MyString
+  provider_payment_id: MyString
+  amount: 9.99
+  status: MyString
+  raw_response: 
+
+two:
+  order: two
+  provider: MyString
+  provider_customer_id: MyString
+  provider_payment_id: MyString
+  amount: 9.99
+  status: MyString
+  raw_response: 

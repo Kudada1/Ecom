@@ -1,0 +1,50 @@
+<h1 class="h3">Your Cart</h1>
+
+<% if @cart_items.any? %>
+	<div class="table-responsive">
+		<table class="table align-middle">
+			<thead>
+				<tr>
+					<th>Product</th>
+					<th>Unit Price</th>
+					<th>Quantity</th>
+					<th>Line Total</th>
+					<th></th>
+				</tr>
+			</thead>
+			<tbody>
+				<% @cart_items.each do |item| %>
+					<tr>
+						<td><%= link_to item.product.name, storefront_path(item.product) %></td>
+						<td>$<%= format("%.2f", item.unit_price) %></td>
+						<td>
+							<%= form_with url: update_item_cart_path, method: :patch, local: true, class: "d-flex gap-2" do %>
+								<%= hidden_field_tag :cart_item_id, item.id %>
+								<%= number_field_tag :quantity, item.quantity, min: 1, class: "form-control form-control-sm", style: "max-width: 100px;" %>
+								<%= submit_tag "Update", class: "btn btn-sm btn-outline-secondary" %>
+							<% end %>
+						</td>
+						<td>$<%= format("%.2f", item.quantity * item.unit_price) %></td>
+						<td>
+							<%= button_to "Remove",
+														remove_item_cart_path(cart_item_id: item.id),
+														method: :delete,
+														form: { data: { turbo_confirm: "Remove this item from your cart?" } },
+														class: "btn btn-sm btn-outline-danger" %>
+						</td>
+					</tr>
+				<% end %>
+			</tbody>
+		</table>
+	</div>
+
+	<div class="d-flex justify-content-end">
+		<h2 class="h5">Subtotal: $<%= format("%.2f", @cart.subtotal) %></h2>
+	</div>
+
+	<div class="d-flex justify-content-end mt-3">
+		<%= link_to "Proceed to checkout", checkout_path, class: "btn btn-primary" %>
+	</div>
+<% else %>
+	<div class="alert alert-info">Your cart is empty.</div>
+<% end %>

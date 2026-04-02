@@ -1,0 +1,24 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+secret = ENV["STRIPE_SECRET_KEY"].to_s
+publishable = ENV["STRIPE_PUBLISHABLE_KEY"].to_s
+currency = ENV.fetch("STRIPE_CURRENCY", "cad")
+
+def fail_with(message)
+  warn("Stripe env check failed: #{message}")
+  exit(1)
+end
+
+fail_with("STRIPE_SECRET_KEY is missing") if secret.empty?
+fail_with("STRIPE_PUBLISHABLE_KEY is missing") if publishable.empty?
+
+unless secret.start_with?("sk_test_") || (ENV["RAILS_ENV"] == "production" && secret.start_with?("sk_live_"))
+  fail_with("STRIPE_SECRET_KEY must be sk_test_... (or sk_live_... only in production)")
+end
+
+unless publishable.start_with?("pk_test_") || (ENV["RAILS_ENV"] == "production" && publishable.start_with?("pk_live_"))
+  fail_with("STRIPE_PUBLISHABLE_KEY must be pk_test_... (or pk_live_... only in production)")
+end
+
+puts("Stripe env check OK. Currency=#{currency.upcase}")

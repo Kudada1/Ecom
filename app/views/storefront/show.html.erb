@@ -1,0 +1,42 @@
+<nav aria-label="breadcrumb">
+	<ol class="breadcrumb">
+		<li class="breadcrumb-item"><%= link_to "Home", root_path %></li>
+		<li class="breadcrumb-item"><%= link_to @product.category.name, category_path(@product.category.slug) %></li>
+		<li class="breadcrumb-item active" aria-current="page"><%= @product.name %></li>
+	</ol>
+</nav>
+
+<div class="row g-4">
+	<div class="col-12 col-lg-8">
+		<% if @product.image.attached? %>
+			<div class="mb-4">
+				<%= image_tag @product.image, class: "img-fluid rounded shadow-sm p-3 bg-light", alt: @product.name, style: "max-height: 640px; width: 100%; object-fit: contain;" %>
+			</div>
+		<% end %>
+		<h1 class="h3"><%= @product.name %></h1>
+		<p class="text-muted"><%= @product.description %></p>
+		<p class="mb-1"><strong>SKU:</strong> <%= @product.sku %></p>
+		<p class="mb-1"><strong>Category:</strong> <%= @product.category.name %></p>
+		<p><strong>Stock:</strong> <%= @product.stock_quantity %></p>
+	</div>
+	<div class="col-12 col-lg-4">
+		<div class="card shadow-sm">
+			<div class="card-body">
+				<h2 class="h5">$<%= format("%.2f", @product.price) %></h2>
+				<% if user_signed_in? %>
+					<%= form_with url: add_item_cart_path, method: :post, local: true do %>
+						<%= hidden_field_tag :product_id, @product.id %>
+						<div class="mb-3">
+							<%= label_tag :quantity, "Quantity", class: "form-label" %>
+							<%= number_field_tag :quantity, 1, min: 1, class: "form-control" %>
+						</div>
+						<%= submit_tag "Add to cart", class: "btn btn-primary w-100" %>
+					<% end %>
+				<% else %>
+					<p class="text-muted small">Sign in to add this item to your cart.</p>
+					<%= link_to "Login", new_user_session_path, class: "btn btn-outline-primary w-100" %>
+				<% end %>
+			</div>
+		</div>
+	</div>
+</div>
