@@ -1,4 +1,5 @@
 class CartController < ApplicationController
+  # Controller for managing user shopping cart
   before_action :authenticate_user!
 
   def show
