@@ -1,4 +1,5 @@
 class Province < ApplicationRecord
+  # Province model for Canadian provinces with tax rates
 	CODE_FORMAT = /\A[A-Z]{2}\z/.freeze
 
 	has_many :addresses, dependent: :restrict_with_error
