@@ -1,8 +1,11 @@
 class Category < ApplicationRecord
+	SLUG_FORMAT = /\A[a-z0-9]+(?:-[a-z0-9]+)*\z/.freeze
+
 	has_many :products, dependent: :restrict_with_error
 
 	validates :name, presence: true, uniqueness: true
 	validates :slug, presence: true, uniqueness: true
+	validates :slug, format: { with: SLUG_FORMAT, message: "must use lowercase letters, numbers, and hyphens only" }
 
 	before_validation :set_slug
 
