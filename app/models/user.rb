@@ -1,4 +1,5 @@
 class User < ApplicationRecord
+  # User model with Devise authentication and postal code validation
   include PostalCodeValidatable
 
   # Include default devise modules. Others available are:
