@@ -1,4 +1,5 @@
 class Product < ApplicationRecord
+  # Product model with SKU validation and image attachment
   SKU_FORMAT = /\A[A-Z0-9]+(?:-[A-Z0-9]+)*\z/.freeze
 
   belongs_to :category
