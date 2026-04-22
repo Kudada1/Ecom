@@ -1,4 +1,5 @@
 class StripeCheckoutService
+  # Service for creating Stripe checkout sessions for orders
   def initialize(order:, user:)
     @order = order
     @user = user
