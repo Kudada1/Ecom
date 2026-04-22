@@ -1,4 +1,5 @@
 # Street Golf Rails Store
+# E-commerce application built with Ruby on Rails
 
 ## Prerequisites
 - Ruby 3.4.7
