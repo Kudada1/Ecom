@@ -1,4 +1,5 @@
 class Address < ApplicationRecord
+  # Address model with postal code validation for Canadian addresses
   include PostalCodeValidatable
 
   belongs_to :user
