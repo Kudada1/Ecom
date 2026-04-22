@@ -1,4 +1,5 @@
 class Category < ApplicationRecord
+  # Category model for organizing products with slug validation
 	SLUG_FORMAT = /\A[a-z0-9]+(?:-[a-z0-9]+)*\z/.freeze
 
 	has_many :products, dependent: :restrict_with_error
