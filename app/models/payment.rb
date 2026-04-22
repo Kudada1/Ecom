@@ -1,4 +1,5 @@
 class Payment < ApplicationRecord
+  # Payment model for processing orders with Stripe integration
   belongs_to :order
 
   validates :provider, :status, :amount, presence: true
