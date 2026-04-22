@@ -1,4 +1,5 @@
 class OrdersController < ApplicationController
+  # Controller for managing user orders with authentication
   before_action :authenticate_user!
 
   def index
