@@ -7,11 +7,14 @@ class Product < ApplicationRecord
   has_many :cart_items, dependent: :restrict_with_error
   has_many :order_items, dependent: :restrict_with_error
 
+  validates :category, presence: true
   validates :name, :description, :sku, :price, presence: true
-  validates :sku, uniqueness: true
+  validates :name, :description, length: { minimum: 2, maximum: 1000 }
+  validates :sku, uniqueness: true, length: { minimum: 2, maximum: 50 }
   validates :sku, format: { with: SKU_FORMAT, message: "must use uppercase letters, numbers, and hyphens only" }
-  validates :price, numericality: { greater_than_or_equal_to: 0 }
+  validates :price, numericality: { greater_than_or_equal_to: 0.01, less_than_or_equal_to: 1000000 }
   validates :stock_quantity, numericality: { greater_than_or_equal_to: 0, only_integer: true }
+  validates :active, inclusion: { in: [true, false] }
 
   scope :active, -> { where(active: true) }
 

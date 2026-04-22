@@ -3,6 +3,9 @@ class PageContent < ApplicationRecord
 
 	validates :key, presence: true, uniqueness: true, inclusion: { in: PAGE_KEYS }
 	validates :title, :body, presence: true
+	validates :title, length: { minimum: 2, maximum: 255 }
+	validates :body, length: { minimum: 10, maximum: 100000 }
+	validates :published, inclusion: { in: [true, false] }
 
 	scope :published, -> { where(published: true) }
 

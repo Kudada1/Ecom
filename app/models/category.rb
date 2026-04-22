@@ -4,8 +4,8 @@ class Category < ApplicationRecord
 
 	has_many :products, dependent: :restrict_with_error
 
-	validates :name, presence: true, uniqueness: true
-	validates :slug, presence: true, uniqueness: true
+	validates :name, presence: true, uniqueness: true, length: { minimum: 2, maximum: 255 }
+	validates :slug, presence: true, uniqueness: true, length: { minimum: 2, maximum: 255 }
 	validates :slug, format: { with: SLUG_FORMAT, message: "must use lowercase letters, numbers, and hyphens only" }
 
 	before_validation :set_slug

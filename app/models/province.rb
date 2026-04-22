@@ -6,8 +6,9 @@ class Province < ApplicationRecord
 	has_many :orders, dependent: :restrict_with_error
 
 	validates :name, :code, presence: true
-	validates :name, uniqueness: true
-	validates :code, uniqueness: true, format: { with: CODE_FORMAT, message: "must be a two-letter uppercase code" }
+	validates :name, uniqueness: true, length: { minimum: 2, maximum: 100 }
+	validates :code, uniqueness: true, length: { is: 2 }
+	validates :code, format: { with: CODE_FORMAT, message: "must be a two-letter uppercase code" }
 	validates :gst_rate, :pst_rate, :hst_rate,
 						numericality: { greater_than_or_equal_to: 0, less_than_or_equal_to: 1 }
 	validate :combined_tax_rate_within_bounds
