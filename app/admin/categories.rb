@@ -1,4 +1,5 @@
 ActiveAdmin.register Category do
+  # Admin interface for managing product categories
   permit_params :name, :slug
 
   index download_links: [:csv] do
