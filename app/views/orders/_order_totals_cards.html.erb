@@ -1,0 +1,32 @@
+<div class="row row-cols-2 row-cols-md-5 g-2 small">
+  <div class="col">
+    <div class="border rounded p-2 h-100">
+      <div class="text-muted">Subtotal</div>
+      <strong>$<%= format("%.2f", order.subtotal) %></strong>
+    </div>
+  </div>
+  <div class="col">
+    <div class="border rounded p-2 h-100">
+      <div class="text-muted">GST</div>
+      <strong>$<%= format("%.2f", order.gst_amount) %></strong>
+    </div>
+  </div>
+  <div class="col">
+    <div class="border rounded p-2 h-100">
+      <div class="text-muted">PST</div>
+      <strong>$<%= format("%.2f", order.pst_amount) %></strong>
+    </div>
+  </div>
+  <div class="col">
+    <div class="border rounded p-2 h-100">
+      <div class="text-muted">HST</div>
+      <strong>$<%= format("%.2f", order.hst_amount) %></strong>
+    </div>
+  </div>
+  <div class="col">
+    <div class="border rounded p-2 h-100">
+      <div class="text-muted">Taxes</div>
+      <strong>$<%= format("%.2f", order.total_tax) %></strong>
+    </div>
+  </div>
+</div>

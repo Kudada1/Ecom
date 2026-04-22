@@ -1,0 +1,27 @@
+<% table_classes = local_assigns.fetch(:table_classes, "table align-middle") %>
+<% wrapper_classes = local_assigns.fetch(:wrapper_classes, "") %>
+
+<div class="table-responsive <%= wrapper_classes %>">
+  <table class="<%= table_classes %>">
+    <thead>
+      <tr>
+        <th>Product</th>
+        <th>SKU</th>
+        <th>Qty</th>
+        <th>Unit Price</th>
+        <th>Line Total</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% items.each do |item| %>
+        <tr>
+          <td><%= item.product_name %></td>
+          <td><%= item.sku %></td>
+          <td><%= item.quantity %></td>
+          <td>$<%= format("%.2f", item.unit_price) %></td>
+          <td>$<%= format("%.2f", item.line_total) %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
