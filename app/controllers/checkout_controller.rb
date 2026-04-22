@@ -1,4 +1,5 @@
 class CheckoutController < ApplicationController
+  # Controller for handling the checkout process with cart and payment integration
   before_action :authenticate_user!
   before_action :set_cart
 
