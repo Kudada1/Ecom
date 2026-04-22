@@ -1,4 +1,5 @@
 class PaymentsController < ApplicationController
+  # Controller for handling Stripe payment success and webhooks
   before_action :authenticate_user!
 
   def success
