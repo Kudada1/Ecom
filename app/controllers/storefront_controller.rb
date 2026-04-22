@@ -1,4 +1,5 @@
 class StorefrontController < ApplicationController
+  # Controller for the storefront product listing and search
   def index
     @categories = Category.joins(:products).merge(Product.active).distinct.order(:name)
     @query = params[:q].to_s.strip
