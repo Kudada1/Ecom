@@ -1,4 +1,5 @@
 class Order < ApplicationRecord
+  # Order model with status tracking and payment associations
   include PostalCodeValidatable
 
   belongs_to :user
