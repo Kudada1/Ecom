@@ -1,4 +1,5 @@
 ActiveAdmin.register Order do
+  # Admin interface for managing orders
   actions :index, :show, :edit, :update
 
   permit_params :status
