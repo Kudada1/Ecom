@@ -1,4 +1,5 @@
 ActiveAdmin.register Product do
+  # Admin interface for managing products with image uploads
   permit_params :name, :description, :sku, :price, :stock_quantity, :active, :category_id, :image
 
   includes :category
