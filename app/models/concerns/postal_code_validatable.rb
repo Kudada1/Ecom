@@ -1,4 +1,5 @@
 module PostalCodeValidatable
+  # Concern for validating Canadian postal codes
   extend ActiveSupport::Concern
 
   CANADIAN_POSTAL_CODE_REGEX = /\A[ABCEGHJ-NPRSTVXY]\d[ABCEGHJ-NPRSTV-Z][ -]?\d[ABCEGHJ-NPRSTV-Z]\d\z/i
