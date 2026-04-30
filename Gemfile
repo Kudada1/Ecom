@@ -69,5 +69,5 @@ end
 
 gem "devise", "~> 5.0"
 gem "activeadmin", "~> 3.5"
-gem "stripe", "~> 19.0"
+gem "stripe", "~> 19.1"
 gem "money-rails", "~> 3.0"
